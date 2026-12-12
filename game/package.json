@@ -1,0 +1,20 @@
+{
+  "name": "wolyoung-arpg",
+  "version": "1.0.0",
+  "scripts": {
+    "pack": "node scripts/pack.mjs",
+    "predev": "node scripts/pack.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/pack.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "private": true,
+  "type": "module"
+}
