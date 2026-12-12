@@ -1,0 +1,15 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "Moonshade Combat",
+	"Description": "Action combat layer: combo chains with input buffering, dodge with i-frames and perfect-dodge slow motion, hit-stop, attack magnetism, enemy attack tokens.",
+	"Category": "Gameplay",
+	"CanContainContent": true,
+	"Modules": [
+		{ "Name": "MoonshadeCombat", "Type": "Runtime", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "Niagara", "Enabled": true }
+	]
+}
