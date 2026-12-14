@@ -10,6 +10,14 @@
 3. Fab에서 **Game Animation Sample Project**(무료) 받기 → 런처에서 새 프로젝트로 생성 (예: `Wolyoung`)
 4. 프로젝트를 C++ 프로젝트로 바꾸기: 에디터 메뉴 *Tools → New C++ Class → None → 생성* (Source 폴더가 생깁니다)
 
+## 1-1. 주인공 캐릭터 (애니풍, 실제 사람 비율)
+명조를 품질 기준으로 삼되 디자인은 우리만의 오리지널로 만듭니다.
+1. **VRoid Studio**(무료)에서 키 170cm 전후, 8등신 비율로 주인공 디자인 → `.vrm` 으로 내보내기
+2. 프로젝트에 **VRM4U** 플러그인 설치 (https://github.com/ruyo/VRM4U, UE 버전에 맞는 릴리스) → `.vrm` 을 콘텐츠 브라우저에 끌어다 놓기 (툰 셰이더 머티리얼과 스켈레톤이 자동 생성)
+3. IK Retargeter로 샘플 마네킹(UE5 Manny) → VRM 스켈레톤 리타깃. VRM4U가 만들어 주는 리타깃 에셋을 출발점으로 쓰면 됩니다
+4. 샘플의 플레이어 BP에서 보이는 메시를 VRM 메시로 바꾸고, 마네킹 메시는 숨긴 채 애니메이션 소스로 남기기 (Leader Pose / Retarget Pose From Mesh). 이렇게 하면 모션 매칭 움직임이 그대로 주인공에게 입혀집니다
+5. 검술 공격 몽타주도 같은 리타깃으로 옮긴 뒤 `Combat Window` 노티파이를 붙입니다
+
 ## 2. 플러그인 넣기
 1. 이 저장소의 `unreal/Plugins/MoonshadeCombat` 폴더를 프로젝트의 `Plugins/` 아래로 복사
 2. `.uproject` 우클릭 → *Generate Visual Studio project files* → 에디터 다시 열기 (자동 빌드)
