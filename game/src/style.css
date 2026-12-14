@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#05060c;color:#eef1ff;font-family:"Noto Sans KR",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+
+#hud{position:fixed;inset:0;pointer-events:none}
+#bars{position:absolute;left:28px;bottom:30px;width:min(360px,46vw)}
+#bars .name{font:700 14px "Gowun Batang",serif;letter-spacing:.04em;color:#cfd6ff;margin-bottom:6px;text-shadow:0 1px 6px #000}
+.bar{position:relative;height:12px;background:rgba(10,12,30,.7);border:1px solid rgba(180,195,255,.25);transform:skewX(-18deg);overflow:hidden;margin-bottom:6px}
+.bar b,.bar i{position:absolute;inset:0;transform-origin:left;transition:transform .08s linear}
+.bar.hp b{background:linear-gradient(90deg,#3dd6c6,#b8fff3)}
+.bar.hp i{background:#ff5a6e;transition:transform .5s .35s ease}
+.bar.en{height:7px}
+.bar.en b{background:linear-gradient(90deg,#6d7bff,#d9c2ff)}
+.bar.en.full b{background:linear-gradient(90deg,#9fb0ff,#fff);animation:glow 1s infinite alternate}
+@keyframes glow{to{filter:brightness(1.6)}}
+
+#wave{position:absolute;top:22px;left:50%;transform:translateX(-50%);font:700 15px "Gowun Batang",serif;color:#d7dcff;text-shadow:0 1px 8px #000;letter-spacing:.1em}
+#combo{position:absolute;right:46px;top:36%;text-align:right;opacity:0;transition:opacity .25s}
+#combo.on{opacity:1}
+#combo b{display:block;font:900 64px/1 "Noto Sans KR";font-style:italic;background:linear-gradient(#fff,#9fb4ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(80,100,255,.6))}
+#combo b.pop{animation:pop .18s ease-out}
+#combo span{font:700 14px "Noto Sans KR";letter-spacing:.3em;color:#aab6ff}
+@keyframes pop{from{transform:scale(1.35)}}
+
+#skills{position:absolute;right:30px;bottom:30px;display:flex;gap:12px;align-items:flex-end}
+.sk{position:relative;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#283056,#0c0f22);border:2px solid rgba(190,205,255,.45);display:grid;place-items:center;overflow:hidden;box-shadow:0 0 18px rgba(90,110,255,.25)}
+.sk.big{width:76px;height:76px}
+.sk .ic{font-size:24px;color:#e9edff}
+.sk.big .ic{font-size:34px}
+.sk s{position:absolute;inset:0;background:conic-gradient(rgba(5,6,15,.78) var(--p,0%),transparent 0)}
+.sk kbd{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);font:700 10px "Noto Sans KR";color:#aab;background:rgba(0,0,0,.5);padding:0 5px;border-radius:4px}
+.sk.ready{border-color:#e6e2ff;box-shadow:0 0 22px rgba(190,170,255,.7)}
+
+#help{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:12px;color:rgba(220,225,255,.55);white-space:nowrap}
+#labels{position:absolute;inset:0}
+.ehp{position:absolute;width:64px;height:5px;margin-left:-32px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2)}
+.ehp b{position:absolute;inset:0;background:#ff4f64;transform-origin:left}
+.ehp.elite{width:110px;margin-left:-55px;height:7px}
+.ehp.elite b{background:linear-gradient(90deg,#ff8a3d,#ffd36e)}
+.dmg{position:absolute;font:900 22px "Noto Sans KR";font-style:italic;color:#fff;text-shadow:0 0 6px rgba(120,140,255,.9),0 2px 2px #000;transform:translate(-50%,-50%);animation:dmg .8s ease-out forwards;white-space:nowrap}
+.dmg.crit{font-size:32px;color:#ffe9a8;text-shadow:0 0 10px #ff9c3d,0 2px 2px #000}
+.dmg.hurt{color:#ff6b7c;text-shadow:0 2px 2px #000}
+.dmg.word{font:900 24px "Gowun Batang",serif;color:#cfe0ff;text-shadow:0 0 14px #6aa0ff}
+@keyframes dmg{0%{opacity:0;margin-top:0;scale:1.6}12%{opacity:1;scale:1}70%{opacity:1}100%{opacity:0;margin-top:-46px}}
+#banner{position:absolute;top:30%;left:0;right:0;text-align:center;font:700 44px "Gowun Batang",serif;letter-spacing:.2em;color:#eef;text-shadow:0 0 24px rgba(120,140,255,.9);opacity:0;transition:opacity .4s}
+#banner.on{opacity:1}
+
+#title,#over{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(20,24,60,.35),rgba(3,4,10,.92));z-index:5}
+#title .inner,#over .inner{text-align:center;padding:24px}
+h1{font:700 clamp(56px,11vw,120px)/1 "Gowun Batang",serif;margin:0 0 14px;letter-spacing:.12em;background:linear-gradient(#fff,#8fa2ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(100,120,255,.5))}
+h1 small{display:block;font-size:.22em;letter-spacing:.6em;margin-top:12px;color:#bfc8ff;-webkit-text-fill-color:#bfc8ff}
+h2{font:700 48px "Gowun Batang",serif;margin:0 0 22px;color:#ffd0d6}
+#loadTxt{color:#9aa3d0;font-size:14px;margin:0 0 20px}
+button{font:700 17px "Noto Sans KR";color:#0b0d1d;background:linear-gradient(#f2f4ff,#a8b5ff);border:0;padding:14px 42px;border-radius:40px;cursor:pointer;box-shadow:0 0 30px rgba(130,150,255,.5)}
+button:disabled{opacity:.35;cursor:wait}
+.note{font-size:12px;color:#7f87b5;margin-top:22px}
+
+#touch{position:fixed;inset:0;pointer-events:none;z-index:3}
+#stick{position:absolute;left:30px;bottom:40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);pointer-events:auto}
+#stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(220,228,255,.35)}
+.tb{position:absolute;pointer-events:auto;width:62px;height:62px;padding:0;border-radius:50%;font-size:15px;background:rgba(200,210,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.tb.main{width:86px;height:86px;right:34px;bottom:44px;font-size:18px}
+.tb[data-k=heavy]{right:132px;bottom:30px}
+.tb[data-k=dodge]{right:30px;bottom:142px}
+.tb[data-k=skill]{right:118px;bottom:118px}
+.tb[data-k=ult]{right:196px;bottom:92px}
+body.touch #skills{bottom:auto;top:20px;right:16px;transform:scale(.75);transform-origin:top right}
+body.touch #help{display:none}
+body.touch #bars{left:16px;top:16px;bottom:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}

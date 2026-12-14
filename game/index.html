@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>월영: 달그림자의 검</title>
+<meta name="claude:search" content="3D 액션 RPG 플레이 데모. 쌍검을 든 기사로 달빛 아래 폐허 신전에서 해골 전사 무리와 싸운다. 약공격·강공격 콤보, 회피와 완벽 회피 슬로모션, 회오리 베기 스킬과 도약 내려찍기 궁극기, 히트스톱과 화면 흔들림, 검기 궤적과 불꽃 이펙트가 있다. 핵앤슬래시, 소울라이크풍 3인칭 전투 게임.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" hidden>
+  <div id="bars">
+    <div class="name">달그림자 기사</div>
+    <div class="bar hp"><i id="hpLag"></i><b id="hpFill"></b></div>
+    <div class="bar en"><b id="enFill"></b></div>
+  </div>
+  <div id="wave"></div>
+  <div id="combo"><b id="comboN">0</b><span>HIT</span></div>
+  <div id="skills">
+    <div class="sk" id="skDodge"><div class="ic">⟫</div><s></s><kbd>Space</kbd></div>
+    <div class="sk" id="skE"><div class="ic">◎</div><s></s><kbd>E</kbd></div>
+    <div class="sk big" id="skR"><div class="ic">☾</div><s></s><kbd>R</kbd></div>
+  </div>
+  <div id="help">WASD 이동 · Shift 질주 · 좌클릭 약공격 · 우클릭 강공격 · Space 회피 · E 회오리 베기 · R 월광낙하 · 마우스 시점</div>
+  <div id="labels"></div>
+  <div id="banner"></div>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button data-k="dodge" class="tb">회피</button>
+  <button data-k="heavy" class="tb">강</button>
+  <button data-k="light" class="tb main">공격</button>
+  <button data-k="skill" class="tb">E</button>
+  <button data-k="ult" class="tb">R</button>
+</div>
+
+<div id="title">
+  <div class="inner">
+    <h1>월영<small>달그림자의 검</small></h1>
+    <p id="loadTxt">에셋 불러오는 중… 0%</p>
+    <button id="start" disabled>전투 시작</button>
+    <p class="note">처음 플레이 가능한 데모 · 클릭하면 마우스로 시점을 돌릴 수 있어요 (Esc로 해제)</p>
+  </div>
+</div>
+
+<div id="over" hidden>
+  <div class="inner"><h2 id="overT">쓰러졌다</h2><button id="retry">다시 도전</button></div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
